@@ -7,24 +7,23 @@ Rails.application.routes.draw do
 
   # Post routes
   get "posts", to: "posts#index"
-  get "posts/:id", to: "posts#show"
+  get "posts/:id", to: "posts#show", as: :post
   post "posts", to: "posts#create"
   put "posts/:id", to: "posts#update"
   delete "posts/:id", to: "posts#destroy"
 
   # Comment routes
   get "posts/:post_id/comments", to: "comments#index"
-  get "posts/:post_id/comments/:comment_id", to: "comments#show"
+  get "posts/:post_id/comments/:comment_id", to: "comments#show", as: :comment
   post "posts/:post_id/comments", to: "comments#create"
   put "posts/:post_id/comments/:comment_id", to: "comments#update"
   delete "posts/:post_id/comments/:comment_id", to: "comments#destroy"
 
   # Vote routes
-  get "posts/:post_id/comments/:id/votes", to: "votes#score"
-  get "posts/:id/votes", to: "votes#score"
-  post "posts/:id/votes", to: "votes#vote"
-  post "posts/:id/votes", to: "votes#vote"
-  post "posts/:post_id/comments/:id/vote", to: "votes#vote"
+  get "posts/:post_id/comments/:id/votes", to: "votes#score", as: :comment_vote_score
+  get "posts/:id/votes", to: "votes#score", as: :post_vote_score
+  post "posts/:id/votes", to: "votes#vote", as: :post_vote
+  post "posts/:post_id/comments/:id/vote", to: "votes#vote", as: :comment_vote
 
   post "communities/:community_id/memberships", to: "memberships#create"
 end

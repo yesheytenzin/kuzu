@@ -15,7 +15,7 @@ RSpec.describe "Votes", type: :request do
   end
 
 
-  describe 'think' do
+  describe 'Get votes for a comment/post' do
     it 'return votes for a post' do
 
       expect(user_post.votes.count).to eq(0)
@@ -37,7 +37,9 @@ RSpec.describe "Votes", type: :request do
       expect(response).to have_http_status(:ok)
       expect(comment.votes.last.vote_type).to eq('upvote')
     end
+  end
 
+  describe 'Get score for comment/post' do
     it 'return score for a post' do
       get post_vote_score_path(user_post.id), headers: header
       expect(JSON.parse(response.body)).to eq(0)

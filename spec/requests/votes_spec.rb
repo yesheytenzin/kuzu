@@ -3,12 +3,12 @@ require 'rails_helper'
 class TestAuth
   include Authenticable
 end
-#login only, keep payload whatever it return
+# login only, keep payload whatever it return
 RSpec.describe "Votes", type: :request do
-  let!(:user) { User.create(username: 'Karma Tashi', email: 'test@mail.com', password: 'test123')}
-  let!(:another_user) { User.create(username: 'Tashi Karma', email: 'test_one@mail.com', password: 'test123')}
-  let(:user_post) { Post.create(title: 'Test title', body: 'Test body', user_id: user.id ) } # named as user_post instead of post because conflict with the post method
-  let(:comment) { Comment.create(body: 'Test body', post_id: user_post.id, user_id: user.id ) }
+  let!(:user) { User.create(username: 'Karma Tashi', email: 'test@mail.com', password: 'test123') }
+  let!(:another_user) { User.create(username: 'Tashi Karma', email: 'test_one@mail.com', password: 'test123') }
+  let(:user_post) { Post.create(title: 'Test title', body: 'Test body', user_id: user.id) } # named as user_post instead of post because conflict with the post method
+  let(:comment) { Comment.create(body: 'Test body', post_id: user_post.id, user_id: user.id) }
   let(:header) do
     post "/login", params: { user: { email: user.email, password: 'test123' } }
     { "Authorization" => "Bearer #{JSON.parse(response.body)['token']}" }
@@ -21,7 +21,6 @@ RSpec.describe "Votes", type: :request do
 
   describe 'Get votes for a comment/post' do
     it 'return votes for a post' do
-
       expect(user_post.votes.count).to eq(0)
       post post_vote_path(user_post.id), headers: header, params: { votable_type: 'Post', vote_type: 'upvote' }
       get post_path(user_post.id), headers: header
@@ -32,10 +31,9 @@ RSpec.describe "Votes", type: :request do
     end
 
     it 'return votes for a comment' do
-
       expect(comment.votes.count).to eq(0)
       post comment_vote_path(user_post.id, comment.id), headers: header, params: { votable_type: 'Comment', vote_type: 'upvote' }
-      get comment_path(user_post.id, comment.id), headers: header
+      get show_comment_path(user_post.id, comment.id), headers: header
 
       expect(comment.votes.count).to eq(1)
       expect(response).to have_http_status(:ok)
@@ -89,4 +87,3 @@ RSpec.describe "Votes", type: :request do
     end
   end
 end
-

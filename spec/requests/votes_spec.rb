@@ -85,5 +85,25 @@ RSpec.describe "Votes", type: :request do
 
       expect(JSON.parse(response.body)).to eq(-2)
     end
+
+    it 'passing same vote for a post/comment' do
+      post comment_vote_path(user_post.id, comment.id), headers: header, params: { votable_type: 'Comment', vote_type: 'downvote' }
+      get comment_vote_score_path(user_post.id, comment.id), headers: header
+      expect(JSON.parse(response.body)).to eq(-1)
+
+      post comment_vote_path(user_post.id, comment.id), headers: header, params: { votable_type: 'Comment', vote_type: 'downvote' }
+      get comment_vote_score_path(user_post.id, comment.id), headers: header
+      expect(JSON.parse(response.body)).to eq(0)
+    end
+
+    it 'toggle vote for post/comment' do
+      post comment_vote_path(user_post.id, comment.id), headers: header, params: { votable_type: 'Comment', vote_type: 'downvote' }
+      get comment_vote_score_path(user_post.id, comment.id), headers: header
+      expect(JSON.parse(response.body)).to eq(-1)
+
+      post comment_vote_path(user_post.id, comment.id), headers: header, params: { votable_type: 'Comment', vote_type: 'upvote' }
+      get comment_vote_score_path(user_post.id, comment.id), headers: header
+      expect(JSON.parse(response.body)).to eq(1)
+    end
   end
 end

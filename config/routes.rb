@@ -5,6 +5,9 @@ Rails.application.routes.draw do
   post "login", to: "sessions#create"
   delete "logout", to: "sessions#destroy"
 
+  #signup
+  post "signup", to: "users#create"
+
   # Post routes
   get "posts", to: "posts#index"
   get "posts/:id", to: "posts#show", as: :post

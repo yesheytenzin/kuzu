@@ -1,0 +1,102 @@
+{
+  "simplecov_history": {
+    "format_version": 1,
+    "entries": [
+      {
+        "created_at": "2026-12-01T05:56:27Z",
+        "branch": "main",
+        "commit": "f35c27324283d26b649ceb32e3b4e3d914e3bcbb",
+        "totals": {
+          "line": 88.32
+        },
+        "groups": {},
+        "files": {
+          "app/controllers/application_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/comments_controller.rb": {
+            "line": 89.65
+          },
+          "app/controllers/concerns/authenticable.rb": {
+            "line": 92.3
+          },
+          "app/controllers/posts_controller.rb": {
+            "line": 50.0
+          },
+          "app/controllers/sessions_controller.rb": {
+            "line": 85.71
+          },
+          "app/controllers/votes_controller.rb": {
+            "line": 75.0
+          },
+          "app/helpers/application_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/comments_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/memberships_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/posts_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/sessions_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/votes_helper.rb": {
+            "line": 100.0
+          },
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/comment.rb": {
+            "line": 100.0
+          },
+          "app/models/community.rb": {
+            "line": 100.0
+          },
+          "app/models/community_membership.rb": {
+            "line": 100.0
+          },
+          "app/models/post.rb": {
+            "line": 100.0
+          },
+          "app/models/user.rb": {
+            "line": 100.0
+          },
+          "app/models/vote.rb": {
+            "line": 100.0
+          },
+          "config/application.rb": {
+            "line": 100.0
+          },
+          "config/boot.rb": {
+            "line": 100.0
+          },
+          "config/environment.rb": {
+            "line": 100.0
+          },
+          "config/environments/test.rb": {
+            "line": 100.0
+          },
+          "config/initializers/assets.rb": {
+            "line": 100.0
+          },
+          "config/initializers/content_security_policy.rb": {
+            "line": 100.0
+          },
+          "config/initializers/filter_parameter_logging.rb": {
+            "line": 100.0
+          },
+          "config/initializers/inflections.rb": {
+            "line": 100.0
+          },
+          "config/routes.rb": {
+            "line": 100.0
+          }
+        }
+      }
+    ]
+  }
+}

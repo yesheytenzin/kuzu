@@ -1,5 +1,9 @@
 require 'rails_helper'
 
+class TestAuth
+  include Authenticable
+end
+#login only, keep payload whatever it return
 RSpec.describe "Votes", type: :request do
   let!(:user) { User.create(username: 'Karma Tashi', email: 'test@mail.com', password: 'test123')}
   let!(:another_user) { User.create(username: 'Tashi Karma', email: 'test_one@mail.com', password: 'test123')}

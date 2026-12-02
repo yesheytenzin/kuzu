@@ -58,6 +58,8 @@ group :development, :test do
   gem "pry"
   # RSpec for Rails [https://github.com/rspec/rspec-rails]
   gem "rspec-rails"
+
+  gem "simplecov", require: false
   gem 'factory_bot_rails'
 end
 

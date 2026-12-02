@@ -5,6 +5,9 @@ Rails.application.routes.draw do
   post "login", to: "sessions#create"
   delete "logout", to: "sessions#destroy"
 
+  #signup
+  post "signup", to: "users#create"
+
   # Post routes
   get "posts", to: "posts#index"
   get "posts/:id", to: "posts#show", as: :post
@@ -13,11 +16,11 @@ Rails.application.routes.draw do
   delete "posts/:id", to: "posts#destroy", as: :delete_post
 
   # Comment routes
-  get "posts/:post_id/comments", to: "comments#index"
-  get "posts/:post_id/comments/:comment_id", to: "comments#show", as: :comment
-  post "posts/:post_id/comments", to: "comments#create"
-  put "posts/:post_id/comments/:comment_id", to: "comments#update"
-  delete "posts/:post_id/comments/:comment_id", to: "comments#destroy"
+  get "posts/:post_id/comments", to: "comments#index", as: :all_comment
+  get "posts/:post_id/comments/:comment_id", to: "comments#show", as: :show_comment
+  post "posts/:post_id/comments", to: "comments#create", as: :create_comment
+  put "posts/:post_id/comments/:comment_id", to: "comments#update", as: :update_comment
+  delete "posts/:post_id/comments/:comment_id", to: "comments#destroy", as: :delete_comment
 
   # Vote routes
   get "posts/:post_id/comments/:id/votes", to: "votes#score", as: :comment_vote_score

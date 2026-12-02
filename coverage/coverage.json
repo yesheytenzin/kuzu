@@ -8,9 +8,9 @@
       "RSpec"
     ],
     "project_name": "Kuzu",
-    "timestamp": "2026-12-02T18:56:50.760+06:00",
+    "timestamp": "2026-12-02T19:11:29.497+06:00",
     "root": "/Users/karmathapkhey/MyFiles/PrimeTime/kuzu",
-    "commit": "37fe7996bfb6ab73284dc90e68611fb53fab96fd",
+    "commit": "d3d41c16a49b559b5d3d065c5528b46c508d32a6",
     "primary_coverage": "line",
     "line_coverage": true,
     "branch_coverage": false,
@@ -780,18 +780,18 @@
         "class Otp < ApplicationRecord",
         "  belongs_to :user",
         "",
-        "  before_validation :generate_code, :set_expiration, on: :create",
+        "  before_save :generate_code, :set_expiration",
         "",
         "  EXPIRATION_TIME = 5.minutes",
         "",
         "  def validate_otp(code)",
-        "    return 'already verified' if user.is_verified?",
-        "    return 'code expired' if Time.current > expires_at",
-        "    return 'invalid code' if self.code != code",
+        "    return \"already verified\" if user.is_verified?",
+        "    return \"code expired\" if Time.current > expires_at",
+        "    return \"invalid code\" if self.code != code",
         "",
         "    user.update!(is_verified: true)",
         "    destroy",
-        "    'verified successfully'",
+        "    \"verified successfully\"",
         "  end",
         "",
         "  private",
@@ -1586,6 +1586,318 @@
       "created_at": "2026-12-02T12:56:50Z",
       "branch": "main",
       "commit": "37fe7996bfb6ab73284dc90e68611fb53fab96fd",
+      "totals": {
+        "line": 94.06
+      },
+      "groups": {},
+      "files": {
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/comments_controller.rb": {
+          "line": 89.65
+        },
+        "app/controllers/concerns/authenticable.rb": {
+          "line": 92.3
+        },
+        "app/controllers/otp_controller.rb": {
+          "line": 75.0
+        },
+        "app/controllers/posts_controller.rb": {
+          "line": 88.88
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 81.25
+        },
+        "app/controllers/users_controller.rb": {
+          "line": 90.0
+        },
+        "app/controllers/votes_controller.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/comments_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/memberships_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/posts_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/sessions_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/votes_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/comment.rb": {
+          "line": 100.0
+        },
+        "app/models/community.rb": {
+          "line": 100.0
+        },
+        "app/models/community_membership.rb": {
+          "line": 100.0
+        },
+        "app/models/otp.rb": {
+          "line": 100.0
+        },
+        "app/models/post.rb": {
+          "line": 100.0
+        },
+        "app/models/user.rb": {
+          "line": 100.0
+        },
+        "app/models/vote.rb": {
+          "line": 100.0
+        },
+        "config/application.rb": {
+          "line": 100.0
+        },
+        "config/boot.rb": {
+          "line": 100.0
+        },
+        "config/environment.rb": {
+          "line": 100.0
+        },
+        "config/environments/test.rb": {
+          "line": 100.0
+        },
+        "config/initializers/assets.rb": {
+          "line": 100.0
+        },
+        "config/initializers/content_security_policy.rb": {
+          "line": 100.0
+        },
+        "config/initializers/filter_parameter_logging.rb": {
+          "line": 100.0
+        },
+        "config/initializers/inflections.rb": {
+          "line": 100.0
+        },
+        "config/routes.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-12-02T12:57:27Z",
+      "branch": "main",
+      "commit": "d3d41c16a49b559b5d3d065c5528b46c508d32a6",
+      "totals": {
+        "line": 94.06
+      },
+      "groups": {},
+      "files": {
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/comments_controller.rb": {
+          "line": 89.65
+        },
+        "app/controllers/concerns/authenticable.rb": {
+          "line": 92.3
+        },
+        "app/controllers/otp_controller.rb": {
+          "line": 75.0
+        },
+        "app/controllers/posts_controller.rb": {
+          "line": 88.88
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 81.25
+        },
+        "app/controllers/users_controller.rb": {
+          "line": 90.0
+        },
+        "app/controllers/votes_controller.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/comments_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/memberships_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/posts_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/sessions_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/votes_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/comment.rb": {
+          "line": 100.0
+        },
+        "app/models/community.rb": {
+          "line": 100.0
+        },
+        "app/models/community_membership.rb": {
+          "line": 100.0
+        },
+        "app/models/otp.rb": {
+          "line": 100.0
+        },
+        "app/models/post.rb": {
+          "line": 100.0
+        },
+        "app/models/user.rb": {
+          "line": 100.0
+        },
+        "app/models/vote.rb": {
+          "line": 100.0
+        },
+        "config/application.rb": {
+          "line": 100.0
+        },
+        "config/boot.rb": {
+          "line": 100.0
+        },
+        "config/environment.rb": {
+          "line": 100.0
+        },
+        "config/environments/test.rb": {
+          "line": 100.0
+        },
+        "config/initializers/assets.rb": {
+          "line": 100.0
+        },
+        "config/initializers/content_security_policy.rb": {
+          "line": 100.0
+        },
+        "config/initializers/filter_parameter_logging.rb": {
+          "line": 100.0
+        },
+        "config/initializers/inflections.rb": {
+          "line": 100.0
+        },
+        "config/routes.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-12-02T13:09:56Z",
+      "branch": "main",
+      "commit": "d3d41c16a49b559b5d3d065c5528b46c508d32a6",
+      "totals": {
+        "line": 94.06
+      },
+      "groups": {},
+      "files": {
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/comments_controller.rb": {
+          "line": 89.65
+        },
+        "app/controllers/concerns/authenticable.rb": {
+          "line": 92.3
+        },
+        "app/controllers/otp_controller.rb": {
+          "line": 75.0
+        },
+        "app/controllers/posts_controller.rb": {
+          "line": 88.88
+        },
+        "app/controllers/sessions_controller.rb": {
+          "line": 81.25
+        },
+        "app/controllers/users_controller.rb": {
+          "line": 90.0
+        },
+        "app/controllers/votes_controller.rb": {
+          "line": 100.0
+        },
+        "app/helpers/application_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/comments_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/memberships_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/posts_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/sessions_helper.rb": {
+          "line": 100.0
+        },
+        "app/helpers/votes_helper.rb": {
+          "line": 100.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/comment.rb": {
+          "line": 100.0
+        },
+        "app/models/community.rb": {
+          "line": 100.0
+        },
+        "app/models/community_membership.rb": {
+          "line": 100.0
+        },
+        "app/models/otp.rb": {
+          "line": 100.0
+        },
+        "app/models/post.rb": {
+          "line": 100.0
+        },
+        "app/models/user.rb": {
+          "line": 100.0
+        },
+        "app/models/vote.rb": {
+          "line": 100.0
+        },
+        "config/application.rb": {
+          "line": 100.0
+        },
+        "config/boot.rb": {
+          "line": 100.0
+        },
+        "config/environment.rb": {
+          "line": 100.0
+        },
+        "config/environments/test.rb": {
+          "line": 100.0
+        },
+        "config/initializers/assets.rb": {
+          "line": 100.0
+        },
+        "config/initializers/content_security_policy.rb": {
+          "line": 100.0
+        },
+        "config/initializers/filter_parameter_logging.rb": {
+          "line": 100.0
+        },
+        "config/initializers/inflections.rb": {
+          "line": 100.0
+        },
+        "config/routes.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2026-12-02T13:11:29Z",
+      "branch": "main",
+      "commit": "d3d41c16a49b559b5d3d065c5528b46c508d32a6",
       "totals": {
         "line": 94.06
       },

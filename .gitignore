@@ -33,3 +33,5 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+#Dendup's gitingnore
+app/controllers/concerns/authenticable.rb

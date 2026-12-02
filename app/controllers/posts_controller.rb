@@ -1,6 +1,8 @@
 class PostsController < ApplicationController
   before_action :set_post, only: %i[ update destroy show ]
 
+  include Authenticable
+  
   def index
     @posts = Post.all
     render json: @posts
@@ -30,7 +32,7 @@ class PostsController < ApplicationController
 
   def destroy
     if @post.destroy
-      render json: "post deleted", status: ok
+      render json: "post deleted", status: :ok
     else
       render json: { error: "failed to delete post" }, status: :unprocessable_entity
     end

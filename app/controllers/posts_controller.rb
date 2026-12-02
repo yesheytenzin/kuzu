@@ -1,5 +1,6 @@
 class PostsController < ApplicationController
   before_action :set_post, only: %i[ update destroy show ]
+
   def index
     @posts = Post.all
     render json: @posts

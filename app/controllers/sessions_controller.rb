@@ -3,8 +3,13 @@ class SessionsController < ApplicationController
 
   def create
     @user = User.find_by(email: login_params[:email])
+
     if @user.nil?
       return render json: { error: "user not found" }
+    end
+
+    if !@user.is_verified
+      return render json: { error: "user not verified" }
     end
 
     if @user.authenticate(login_params[:password])

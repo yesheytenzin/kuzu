@@ -5,8 +5,8 @@ Rails.application.routes.draw do
   post "login", to: "sessions#create"
   delete "logout", to: "sessions#destroy"
 
-  #signup
-  post "signup", to: "users#create"
+  #Signup
+  post "signup", to: "users#create", as: :signup
 
   # Post routes
   get "posts", to: "posts#index"
@@ -28,5 +28,9 @@ Rails.application.routes.draw do
   post "posts/:id/votes", to: "votes#vote", as: :post_vote
   post "posts/:post_id/comments/:id/vote", to: "votes#vote", as: :comment_vote
 
+  # Membership routes
   post "communities/:community_id/memberships", to: "memberships#create"
+
+  # Otp routes
+  post "otp", to: "otp#validate", as: :validate_otp
 end

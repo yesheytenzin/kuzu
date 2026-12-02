@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe "Comments", type: :request do
-  let!(:user) { User.create(username: 'Yeshey Tenzin', email: 'test@mail.com', password: 'test123') }
+  let!(:user) { User.create(username: 'Yeshey Tenzin', email: 'test@mail.com', password: 'test123', is_verified: true) }
 
   let!(:user_post) { Post.create(title: 'Test title', body: 'Test body', user_id: user.id) }
 

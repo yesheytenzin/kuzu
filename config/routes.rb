@@ -8,9 +8,9 @@ Rails.application.routes.draw do
   # Post routes
   get "posts", to: "posts#index"
   get "posts/:id", to: "posts#show", as: :post
-  post "posts", to: "posts#create"
-  put "posts/:id", to: "posts#update"
-  delete "posts/:id", to: "posts#destroy"
+  post "posts", to: "posts#create", as: :create_post
+  put "posts/:id", to: "posts#update", as: :update_post
+  delete "posts/:id", to: "posts#destroy", as: :delete_post
 
   # Comment routes
   get "posts/:post_id/comments", to: "comments#index"

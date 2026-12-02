@@ -1,12 +1,12 @@
 require 'rails_helper'
 
 RSpec.describe "Votes", type: :request do
-  let!(:user) { User.create(username: 'Karma Tashi', email: 'test@mail.com', password: 'test123')}
-  let!(:another_user) { User.create(username: 'Tashi Karma', email: 'test_one@mail.com', password: 'test123')}
+  let(:user) {create(:user)}
+  let(:another_user) { User.create(username: 'Tashi Karma', email: 'test_one@mail.com', password: 'test123')}
   let(:user_post) { Post.create(title: 'Test title', body: 'Test body', user_id: user.id ) } # named as user_post instead of post because conflict with the post method
   let(:comment) { Comment.create(body: 'Test body', post_id: user_post.id, user_id: user.id ) }
   let(:header) do
-    post "/login", params: { user: { email: user.email, password: 'test123' } }
+    post "/login", params: { user: { email: user.email, password: user.password } }
     { "Authorization" => "Bearer #{JSON.parse(response.body)['token']}" }
   end
   let(:another_header) do
@@ -20,6 +20,7 @@ RSpec.describe "Votes", type: :request do
 
       expect(user_post.votes.count).to eq(0)
       post post_vote_path(user_post.id), headers: header, params: { votable_type: 'Post', vote_type: 'upvote' }
+
       get post_path(user_post.id), headers: header
 
       expect(user_post.votes.count).to eq(1)

@@ -58,6 +58,7 @@ group :development, :test do
   gem "pry"
   # RSpec for Rails [https://github.com/rspec/rspec-rails]
   gem "rspec-rails"
+  gem 'factory_bot_rails'
 end
 
 group :development do

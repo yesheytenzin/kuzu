@@ -2,9 +2,9 @@ require 'rails_helper'
 
 RSpec.describe "Posts", type: :request do
   let!(:user) { create(:user) }
-  let!(:another_user) { create(:user, email: 'test@gmail.com') }
-  let!(:user_post) { create(:post, user: user) } # named as user_post instead of post because conflict with the post method
-  let!(:another_post) { create(:post, user: another_user) }
+  let!(:another_user) { create(:user, username: 'test_user2', email: 'test@gmail.com') }
+  let!(:user_post) { create(:post, user_id: user.id) } # named as user_post instead of post because conflict with the post method
+  let!(:another_post) { create(:post, title: 'Second Post', user_id: another_user.id) }
   let!(:header) do
     post "/login", params: { user: { email: user.email, password: user.password } }
     { "Authorization" => "Bearer #{JSON.parse(response.body)['token']}" }

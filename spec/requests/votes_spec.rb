@@ -5,10 +5,10 @@ class TestAuth
 end
 # login only, keep payload whatever it return
 RSpec.describe "Votes", type: :request do
-  let!(:user) { User.create(username: 'Karma Tashi', email: 'test@mail.com', password: 'test123') }
-  let!(:another_user) { User.create(username: 'Tashi Karma', email: 'test_one@mail.com', password: 'test123') }
-  let(:user_post) { Post.create(title: 'Test title', body: 'Test body', user_id: user.id) } # named as user_post instead of post because conflicts with the post method
-  let(:comment) { Comment.create(body: 'Test body', post_id: user_post.id, user_id: user.id) }
+  let!(:user) { create(:user) }
+  let!(:another_user) { create(:user, email: 'test@mail.com') }
+  let(:user_post) { create(:post, user_id: user.id) } # named as user_post instead of post because conflicts with the post method
+  let(:comment) { create(:comment, post_id: user_post.id, user_id: user.id) }
   let(:header) do
     post "/login", params: { user: { email: user.email, password: 'test123' } }
     { "Authorization" => "Bearer #{JSON.parse(response.body)['token']}" }

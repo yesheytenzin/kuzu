@@ -2,7 +2,7 @@ class PostsController < ApplicationController
   before_action :set_post, only: %i[ update destroy show ]
 
   include Authenticable
-  
+
   def index
     @posts = Post.all
     render json: @posts

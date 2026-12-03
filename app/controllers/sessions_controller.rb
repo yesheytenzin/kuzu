@@ -13,7 +13,7 @@ class SessionsController < ApplicationController
     end
 
     if @user.authenticate(login_params[:password])
-      payload = { sub: @user.id, iat: Time.now.to_i, exp: 1.seconds.from_now.to_i }
+      payload = { sub: @user.id, iat: Time.now.to_i, exp: 10.minutes.from_now.to_i }
       render json: { token: encode(payload), login: "successful" }, status: :ok
     else
       render json: { login: "failed" }, status: :unauthorized

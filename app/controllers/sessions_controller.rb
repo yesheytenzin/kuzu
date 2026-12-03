@@ -1,14 +1,13 @@
 class SessionsController < ApplicationController
   include Authenticable
-
   def create
     @user = User.find_by(email: login_params[:email])
     if @user.nil?
       return render json: { error: "user not found" }
     end
-
     if @user.authenticate(login_params[:password])
-      render json: { token: encode({ user_id: @user.id }), login: "successful" }, status: :ok
+      payload = { sub: @user.id, iat: Time.now.to_i, exp: 1.seconds.from_now.to_i }
+      render json: { token: encode(payload), login: "successful" }, status: :ok
     else
       render json: { login: "failed" }, status: :unauthorized
     end

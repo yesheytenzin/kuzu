@@ -24,13 +24,14 @@ module Authenticable
     headers, claims = token.split(".")
     headers_decoded = JSON.parse(Base64.urlsafe_decode64(headers))
     claims_decoded = JSON.parse(Base64.urlsafe_decode64(claims))
-
     [ claims_decoded, headers_decoded ]
   end
 
   def current_user
     token = request.authorization.to_s.split(" ").last
-    User.find_by(id: decode(token)[0]["user_id"])
+    decoded_payload = decode(token)
+    return if token_expired?(decoded_payload)
+    User.find_by(id: decoded_payload[0]["sub"])
   end
 
   def signature_check?(token)
@@ -41,5 +42,9 @@ module Authenticable
     recieved_signature = token.split(".").last
 
     OpenSSL.secure_compare(actual, recieved_signature)
+  end
+
+  def token_expired?(decoded_payload)
+    decoded_payload[0]["exp"] < Time.now.to_i
   end
 end

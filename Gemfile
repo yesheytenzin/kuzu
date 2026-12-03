@@ -61,6 +61,7 @@ group :development, :test do
 
   gem "simplecov", require: false
   gem 'factory_bot_rails'
+  gem 'resend'
 end
 
 group :development do

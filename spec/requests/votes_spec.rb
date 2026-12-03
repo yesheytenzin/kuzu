@@ -10,11 +10,11 @@ RSpec.describe "Votes", type: :request do
   let(:user_post) { create(:post, user: user) } # named as user_post instead of post because conflicts with the post method
   let(:comment) { create(:comment, post: user_post, user: user) }
   let(:header) do
-    post "/login", params: { user: { email: user.email, password: 'test123' } }
+    post "/login", params: { user: { email: user.email, password: user.password } }
     { "Authorization" => "Bearer #{JSON.parse(response.body)['token']}" }
   end
   let(:another_header) do
-    post "/login", params: { user: { email: another_user.email, password: 'test123' } }
+    post "/login", params: { user: { email: another_user.email, password: another_user.password } }
     { "Authorization" => "Bearer #{JSON.parse(response.body)['token']}" }
   end
 

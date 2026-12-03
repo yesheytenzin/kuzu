@@ -1,11 +1,14 @@
 require 'rails_helper'
 
 RSpec.describe "Comments", type: :request do
-  let!(:user) { create(:user) }
+  let!(:user) { create(:user, email: 'test1@mail.com') }
+
   let!(:user_post) { create(:post, user: user) }
+
   let!(:comment) { create(:comment, post: user_post, user: user) }
+
   let(:header) do
-    post "/login", params: { user: { email: user.email, password: 'test123' } }
+    post "/login", params: { user: { email: user.email, password: user.password } }
     { "Authorization" => "Bearer #{JSON.parse(response.body)['token']}" }
   end
 
@@ -13,23 +16,23 @@ RSpec.describe "Comments", type: :request do
     it "returns all comments" do
       get all_comment_path(user_post.id), headers: header
       expect(response).to be_successful
-      expect(response.body).to include("Test body")
+      expect(response.body).to include("Comment body")
       expect(user_post.comments.count).to eq(1)
     end
   end
 
   describe "POST /posts/:post_id/comments" do
     it "creates a new comment" do
-      post create_comment_path(user_post.id), headers: header, params: { comment: { body: "NewComment" } }
+      post create_comment_path(user_post.id), headers: header, params: { comment: { body: "New Comment" } }
       expect(response).to have_http_status(:created)
-      expect(response.body).to include("NewComment")
+      expect(response.body).to include("New Comment")
       expect(user_post.comments.count).to eq(2)
     end
   end
 
   describe "PUT /posts/:post_id/comments/:comment_id" do
     it "updates a comment" do
-      expect(comment.body).to eq("Test body")
+      expect(comment.body).to eq("Comment body")
       put update_comment_path(user_post.id, comment.id), headers: header, params: { comment: { body: "Updated Comment" } }
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Updated Comment")

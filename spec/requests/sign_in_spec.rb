@@ -1,6 +1,5 @@
 require 'rails_helper'
 
-
 RSpec.describe "Sign-in", type: :request do
   include ActiveSupport::Testing::TimeHelpers
   let(:user_one) do

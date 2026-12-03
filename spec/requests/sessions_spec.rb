@@ -8,19 +8,19 @@ RSpec.describe "Sessions", type: :request do
   let!(:user) { create(:user) }
   describe "POST /login" do
     it 'returns a token with valid params' do
-      post "/login", params: { user: { email: user.email, password: 'test123' } }
+      post "/login", params: { user: { email: user.email, password: user.password } }
       expect(response.status).to eq(200)
       expect(JSON.parse(response.body).has_key?("token")).to eq(true)
     end
 
     it 'returns a valid JWT token with valid params' do
-      post "/login", params: { user: { email: user.email, password: 'test123' } }
+      post "/login", params: { user: { email: user.email, password: user.password } }
       token = JSON.parse(response.body)["token"]
       expect(TestAuthClass.new.signature_check?(token)).to eq(true)
     end
 
     it 'returns a token with user id payload' do
-      post "/login", params: { user: { email: user.email, password: 'test123' } }
+      post "/login", params: { user: { email: user.email, password: user.password } }
       token = JSON.parse(response.body)["token"]
       decoded_token = TestAuthClass.new.decode(token)
       expect(decoded_token.first.key?("user_id")).to eq(true)

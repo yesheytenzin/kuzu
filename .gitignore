@@ -35,3 +35,4 @@
 
 #Dendup's gitingnore
 app/controllers/concerns/authenticable.rb
+.idea/workspace.xml

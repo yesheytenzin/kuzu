@@ -1,8 +1,7 @@
 class UserMailer < ApplicationMailer
-  default from: 'kuzu.email.com' # this domain must be verified with Resend
+  default from: 'user@kuzu.email' # this domain must be verified with Resend
   def welcome_email
     @user = params[:user]
-    @url = 'http://example.com/login'
-    mail(to: ["delivered@resend.dev"], subject: 'hello world')
+    mail(to: [@user.email], subject: 'OTP CODE')
   end
 end

@@ -1,12 +1,34 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
 <head>
   <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
 </head>
-<body>
-<h1>Welcome to example.com, <%= @user.name %></h1>
-<p>You have successfully signed up to example.com,</p>
-<p>To log in to the site, just follow this link: <%= @url %>.</p>
-<p>Thanks for joining and have a great day!</p>
+<body style="margin:0; padding:0; background:#f4f4f5; font-family:Arial, sans-serif;">
+<table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 0;">
+  <tr>
+    <td align="center">
+      <table width="480" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:8px; padding:32px;">
+        <tr>
+          <td>
+            <h2 style="margin:0 0 16px; color:#111827;">
+              Hi <%= @user.username %>,
+            </h2>
+            <p style="margin:0 0 24px; color:#374151; font-size:15px; line-height:1.5;">
+              Use this code to log in:
+            </p>
+            <div style="text-align:center; margin:0 0 24px;">
+<span style="display:inline-block; font-size:32px; font-weight:bold; letter-spacing:8px; color:#111827; background:#f3f4f6; padding:12px 24px; border-radius:6px;">
+  <%= @user.otp.code %>
+</span>
+            </div>
+            <p style="margin:0; color:#6b7280; font-size:13px; line-height:1.5;">
+              This code expires soon. If you didn't request it, you can ignore this email.
+            </p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
 </body>
 </html>

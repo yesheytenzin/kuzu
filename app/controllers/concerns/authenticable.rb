@@ -8,7 +8,7 @@ module Authenticable
     }
     headers_base64 = Base64.urlsafe_encode64(headers.to_json, padding: false)
     payload_base64 = Base64.urlsafe_encode64(payload.to_json, padding: false)
-    signature = OpenSSL::HMAC.digest("SHA256", Rails.application.credentials.secret_key_base, headers_base64 + "." + payload_base64)
+    signature = OpenSSL::HMAC.digest("SHA256", Rails.application.credentials.secret_key_base || nil, headers_base64 + "." + payload_base64)
     signature_base64 = Base64.urlsafe_encode64(signature, padding: false)
 
     headers_base64 + "." + payload_base64 + "." + signature_base64
@@ -36,7 +36,7 @@ module Authenticable
 
   def signature_check?(token)
     headers_base64, payload_base64 = token.split(".")
-    valid_signature = OpenSSL::HMAC.digest("SHA256", Rails.application.credentials.secret_key_base, headers_base64 + "." + payload_base64)
+    valid_signature = OpenSSL::HMAC.digest("SHA256", Rails.application.credentials.secret_key_base || nil, headers_base64 + "." + payload_base64)
 
     actual = Base64.urlsafe_encode64(valid_signature, padding: false)
     recieved_signature = token.split(".").last

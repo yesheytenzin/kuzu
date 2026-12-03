@@ -5,7 +5,7 @@ class TestAuthClass
 end
 
 RSpec.describe "Sessions", type: :request do
-  let!(:user) { User.create(username: 'Karma Tashi', email: 'test@mail.com', password: 'test123') }
+  let!(:user) { create(:user) }
   describe "POST /login" do
     it 'returns a token with valid params' do
       post "/login", params: { user: { email: user.email, password: 'test123' } }

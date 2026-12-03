@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_26_052433) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_053027) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -32,6 +32,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_052433) do
     t.string "visibility"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.uuid "user_id", null: false
+    t.index ["user_id"], name: "index_communities_on_user_id"
   end
 
   create_table "community_memberships", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -41,6 +43,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_052433) do
     t.datetime "updated_at", null: false
     t.index ["community_id"], name: "index_community_memberships_on_community_id"
     t.index ["user_id"], name: "index_community_memberships_on_user_id"
+  end
+
+  create_table "otps", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.string "code"
+    t.datetime "expires_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_otps_on_user_id"
   end
 
   create_table "posts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -60,6 +71,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_052433) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "is_verified", default: false
     t.index ["email"], name: "index_users_on_email"
   end
 
@@ -78,8 +90,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_052433) do
   add_foreign_key "comments", "comments", column: "parent_comment_id"
   add_foreign_key "comments", "posts"
   add_foreign_key "comments", "users"
+  add_foreign_key "communities", "users"
   add_foreign_key "community_memberships", "communities"
   add_foreign_key "community_memberships", "users"
+  add_foreign_key "otps", "users"
   add_foreign_key "posts", "users"
   add_foreign_key "votes", "users"
 end

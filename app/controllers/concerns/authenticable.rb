@@ -30,7 +30,6 @@ module Authenticable
   def current_user
     token = request.authorization.to_s.split(" ").last
     decoded_payload = decode(token)
-    return if token_expired?(decoded_payload)
     User.find_by(id: decoded_payload[0]["sub"])
   end
 
@@ -44,7 +43,11 @@ module Authenticable
     OpenSSL.secure_compare(actual, recieved_signature)
   end
 
-  def token_expired?(decoded_payload)
-    decoded_payload[0]["exp"] < Time.now.to_i
+  def token_expired?
+    token = request.authorization.to_s.split(" ").last
+    decoded_payload = decode(token)
+    if decoded_payload[0]["exp"] < Time.now.to_i
+      render json: { error: "Token expired" }
+    end
   end
 end

@@ -32,8 +32,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_053027) do
     t.string "visibility"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.uuid "user_id", null: false
-    t.index ["user_id"], name: "index_communities_on_user_id"
   end
 
   create_table "community_memberships", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -90,7 +88,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_053027) do
   add_foreign_key "comments", "comments", column: "parent_comment_id"
   add_foreign_key "comments", "posts"
   add_foreign_key "comments", "users"
-  add_foreign_key "communities", "users"
   add_foreign_key "community_memberships", "communities"
   add_foreign_key "community_memberships", "users"
   add_foreign_key "otps", "users"

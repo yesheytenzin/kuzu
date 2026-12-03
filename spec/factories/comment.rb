@@ -2,7 +2,7 @@
 FactoryBot.define do
   factory :comment do
     body {'Comment body'}
-    post_id
-    user_id
+    post
+    user
   end
 end

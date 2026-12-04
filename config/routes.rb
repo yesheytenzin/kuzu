@@ -33,4 +33,5 @@ Rails.application.routes.draw do
 
   # Otp routes
   post "otp", to: "otp#validate", as: :validate_otp
+  post "otp/resend", to: "otp#resend", as: :resend_otp
 end

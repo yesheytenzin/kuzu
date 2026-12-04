@@ -68,4 +68,37 @@ RSpec.describe "Sign-in", type: :request do
       expect(response.body).to include("invalid code")
     end
   end
+
+  describe 'resend otp' do
+    it 'regenerates new otp on resend' do
+      post signup_path, params: user_one
+      user = User.find_by(email: user_one[:user][:email])
+      otp_row = Otp.find_by(user_id: user.id)
+
+      post resend_otp_path, params: { user_id: user.id }
+      new_otp_row = Otp.find_by(user_id: user.id)
+
+      expect(new_otp_row.code).not_to eq(otp_row.code)
+    end
+
+    it 'user are validated with new otp' do
+      post signup_path, params: user_one
+      user = User.find_by(email: user_one[:user][:email])
+      otp_row = Otp.find_by(user_id: user.id)
+
+      expect(user.is_verified).to eq(false)
+      post resend_otp_path, params: { user_id: user.id }
+
+      new_otp_row = Otp.find_by(user_id: user.id)
+      otp_params = { user_id: user.id, code: new_otp_row.code }
+
+      post validate_otp_path, params: { user_id: user.id, code: otp_row.code }
+      expect(response.body).to include('invalid code')
+
+      post validate_otp_path, params: otp_params
+
+      user.reload
+      expect(user.is_verified).to eq(true)
+    end
+  end
 end

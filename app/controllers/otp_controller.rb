@@ -1,13 +1,14 @@
 class OtpController < ApplicationController
   def validate
     user = User.find_by(id: params[:user_id])
+    otp_row = Otp.find_by(user_id: user.id)
 
-    if user.otp.nil?
+    if otp_row.nil?
       render json: { error: 'no otp found' }, status: :unprocessable_entity
       return
     end
 
-    result = user.otp.validate_otp(params[:code])
+    result = Otp.validate_otp(code = params[:code], user = user)
     render json: { message: result }
   end
 end

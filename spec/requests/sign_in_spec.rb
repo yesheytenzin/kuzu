@@ -24,9 +24,10 @@ RSpec.describe "Sign-in", type: :request do
     it 'verify users from otp' do
       post signup_path, params: user_one
       user = User.find_by(email: user_one[:user][:email])
+      otp_row = Otp.find_by(user_id: user.id)
 
       expect(user.is_verified).to eq(false)
-      code = user.otp.code
+      code = otp_row.code
       otp_params = { user_id: user.id, code: code }
 
       post validate_otp_path, params: otp_params
@@ -38,9 +39,10 @@ RSpec.describe "Sign-in", type: :request do
     it 'expired codes to be rejected' do
       post signup_path, params: user_one
       user = User.find_by(email: user_one[:user][:email])
+      otp_row = Otp.find_by(user_id: user.id)
 
       expect(user.is_verified).to eq(false)
-      code = user.otp.code
+      code = otp_row.code
       otp_params = { user_id: user.id, code: code }
 
       travel 6.minutes do

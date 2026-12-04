@@ -3,7 +3,7 @@ require 'rails_helper'
 class TestAuth
   include Authenticable
 end
-# login only, keep payload whatever it return
+# login only, keep payload whatever it returns
 RSpec.describe "Votes", type: :request do
   let!(:user) { create(:user) }
   let!(:another_user) { create(:user, email: 'test@mail.com') }

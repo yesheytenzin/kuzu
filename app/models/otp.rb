@@ -17,15 +17,10 @@ class Otp < ApplicationRecord
   end
 
   def self.update_otp_fields(user_id)
-    set_user_id(user_id)
-    Otp.where(user_id: user_id).update_all(code: generate_code, expires_at: set_expiration)
+    Otp.create!(user_id: user_id, code: generate_code, expires_at: set_expiration)
   end
 
   private
-
-  def self.set_user_id(id)
-    Otp.create!(user_id: id)
-  end
 
   def self.generate_code(otp = nil)
     loop do

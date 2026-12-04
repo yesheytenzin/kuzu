@@ -1,5 +1,6 @@
 class PostsController < ApplicationController
   before_action :set_post, only: %i[ update destroy show ]
+  before_action :token_expired?
 
   include Authenticable
 

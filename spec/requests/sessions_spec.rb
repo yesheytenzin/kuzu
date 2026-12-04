@@ -23,7 +23,7 @@ RSpec.describe "Sessions", type: :request do
       post "/login", params: { user: { email: user.email, password: user.password } }
       token = JSON.parse(response.body)["token"]
       decoded_token = TestAuthClass.new.decode(token)
-      expect(decoded_token.first.key?("user_id")).to eq(true)
+      expect(decoded_token.first.key?("sub")).to eq(true)
     end
 
     it 'returns error message with invalid params' do

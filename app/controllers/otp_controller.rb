@@ -18,7 +18,7 @@ class OtpController < ApplicationController
     render json: { message: result }
   end
 
-  def resend
+  def send
     user = set_user
 
     unless user
@@ -26,7 +26,7 @@ class OtpController < ApplicationController
       return
     end
 
-    otp_row = Otp.find_by(user_id: user.id)
+    otp_row = Otp.find_or_initialize_by(user_id: user.id)
 
     if otp_row && Time.current < otp_row.created_at + 1.minute
       render json: { error: 'too many request' }, status: :unprocessable_entity
@@ -35,7 +35,6 @@ class OtpController < ApplicationController
 
     otp_row.destroy if otp_row
     Otp.update_otp_fields(user.id)
-    UserMailer.welcome_email(@user).deliver_now
 
     render json: { message: 'success'}
   end

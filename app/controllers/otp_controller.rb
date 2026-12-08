@@ -26,7 +26,7 @@ class OtpController < ApplicationController
       return
     end
 
-    otp_row = Otp.find_or_initialize_by(user_id: user.id)
+    otp_row = Otp.find(user_id: user.id)
 
     if otp_row && Time.current < otp_row.created_at + 1.minute
       render json: { error: 'too many request' }, status: :unprocessable_entity

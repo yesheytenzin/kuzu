@@ -33,6 +33,6 @@ Rails.application.routes.draw do
   post "communities/:community_id/memberships/:membership_id", to: "memberships#destroy"
 
   # Otp routes
-  post "otp", to: "otp#validate", as: :validate_otp
+  post "otp/validate", to: "otp#validate", as: :validate_otp
   post "otp/send", to: "otp#send", as: :send_otp
 end

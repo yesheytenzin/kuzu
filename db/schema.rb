@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_051529) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_054409) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -43,6 +43,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_051529) do
     t.index ["user_id"], name: "index_community_memberships_on_user_id"
   end
 
+  create_table "community_permissions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "role_id", null: false
+    t.uuid "permission_id", null: false
+    t.uuid "community_id", null: false
+    t.boolean "permission_enabled", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["community_id"], name: "index_community_permissions_on_community_id"
+    t.index ["permission_id"], name: "index_community_permissions_on_permission_id"
+    t.index ["role_id"], name: "index_community_permissions_on_role_id"
+  end
+
   create_table "otps", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "code"
     t.datetime "expires_at"
@@ -51,6 +63,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_051529) do
     t.string "user_id"
     t.index ["code"], name: "index_otps_on_code", unique: true
     t.index ["user_id"], name: "index_otps_on_user_id"
+  end
+
+  create_table "permissions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "key", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "posts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -62,6 +80,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_051529) do
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
+  create_table "roles", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -70,8 +94,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_051529) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "validation_code"
-    t.boolean "validated", default: false, null: false
     t.boolean "is_verified", default: false
     t.index ["email"], name: "index_users_on_email"
   end
@@ -93,6 +115,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_051529) do
   add_foreign_key "comments", "users"
   add_foreign_key "community_memberships", "communities"
   add_foreign_key "community_memberships", "users"
+  add_foreign_key "community_permissions", "communities"
+  add_foreign_key "community_permissions", "permissions"
+  add_foreign_key "community_permissions", "roles"
   add_foreign_key "posts", "users"
   add_foreign_key "votes", "users"
 end

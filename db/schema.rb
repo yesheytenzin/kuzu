@@ -94,6 +94,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_054409) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "validation_code"
+    t.boolean "validated", default: false, null: false
     t.boolean "is_verified", default: false
     t.index ["email"], name: "index_users_on_email"
   end
